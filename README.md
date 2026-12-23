@@ -8,22 +8,22 @@ STRUCTURA-AI is a Streamlit-based engineering research dashboard for exploring s
 
 ## Dashboard Workspaces
 
-### 1. Command Center
+### 1. Command Center - project overview and engineering status
 ![Command Center](screenshots/01-command-center.png)
 
-### 2. Structural Calculator
+### 2. Structural Calculator - preliminary structural calculations
 ![Structural Calculator](screenshots/02-structural-calculator.png)
 
-### 3. Evidence Explorer
+### 3. Evidence Explorer - computational outputs and supporting evidence
 ![Evidence Explorer](screenshots/03-evidence-explorer.png)
 
-### 4. Decision Register
+### 4. Decision Register - engineering decisions and unresolved requirements
 ![Decision Register](screenshots/04-decision-register.png)
 
-### 5. AI Benchmark Lab
+### 5. AI Benchmark Lab - AI evaluation and benchmark workspace
 ![AI Benchmark Lab](screenshots/05-ai-benchmark-lab.png)
 
-### 6. Report Studio
+### 6. Report Studio- structured engineering reporting
 ![Report Studio](screenshots/06-report-studio.png)
 
 ## Features
