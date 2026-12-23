@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Structura AI | Engineering Agent</title>
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #121e30;
+  --panel2: #17263a;
+  --text: #edf3fb;
+  --muted: #9aabc0;
+  --accent: #45c6b0;
+  --blue: #75a9ff;
+  --border: #293a50;
+  --warning: #f1bd66;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+header {
+  padding: 22px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: #0e1929;
+}
+.brand { font-size: 22px; font-weight: 750; letter-spacing: .3px; }
+.brand span { color: var(--accent); }
+.status {
+  color: var(--warning);
+  border: 1px solid #745b31;
+  background: #302719;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0,1fr);
+  min-height: calc(100vh - 70px);
+}
+nav {
+  padding: 24px 15px;
+  border-right: 1px solid var(--border);
+  background: #0e1929;
+}
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 13px 14px;
+  margin: 3px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+nav button.active, nav button:hover {
+  background: #1a3043;
+  color: var(--accent);
+}
+main { padding: 34px 4%; max-width: 1450px; width: 100%; }
+h1 { font-size: clamp(27px,4vw,39px); margin: 0 0 10px; }
+h2 { font-size: 21px; margin-top: 30px; }
+h3 { font-size: 16px; }
+.subtitle { color: var(--muted); line-height: 1.7; }
+.notice {
+  background: #302719;
+  color: #f6d69a;
+  border: 1px solid #745b31;
+  padding: 13px 16px;
+  border-radius: 9px;
+  margin: 22px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.metric { font-size: 27px; font-weight: 750; margin: 10px 0 5px; }
+.metric-label { color: var(--muted); font-size: 12px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin: 16px 0;
+}
+.tag {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 5px 8px;
+  background: #1c3940;
+  color: var(--accent);
+  font-size: 11px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+}
+.row:last-child { border-bottom: 0; }
+label { display: block; color: var(--muted); font-size: 13px; margin: 14px 0 7px; }
+input {
+  width: 100%;
+  max-width: 350px;
+  background: #0b1726;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 11px;
+  font-size: 15px;
+}
+.result { color: var(--accent); font-size: 32px; font-weight: 750; margin: 16px 0; }
+pre {
+  white-space: pre-wrap;
+  background: #091321;
+  padding: 17px;
+  border-radius: 8px;
+  color: #b9d9e8;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+ul { color: var(--muted); line-height: 2; padding-left: 20px; }
+.page { display: none; }
+.page.active { display: block; }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 5%;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media(max-width:850px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .layout { grid-template-columns: 1fr; }
+  nav { display: flex; overflow-x: auto; padding: 10px; border-right: 0; }
+  nav button { min-width: max-content; width: auto; }
+  main { padding: 25px 5%; }
+}
+@media(max-width:480px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  header { padding: 17px 5%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">STRUCTURA <span>AI</span></div>
+  <div class="status">● PRESENTATION DEMO</div>
+</header>
+
+<div class="layout">
+<nav>
+  <button class="active" data-page="overview">◈ Overview</button>
+  <button data-page="trial">▤ Trial Explorer</button>
+  <button data-page="evidence">⌕ Evidence & Artifacts</button>
+  <button data-page="history">◷ Attempt History</button>
+</nav>
+
+<main>
+<section id="overview" class="page active">
+  <h1>Engineering intelligence, with evidence.</h1>
+  <p class="subtitle">
+    Structura AI is an engineering-focused agent harness designed to
+    plan tasks, perform tool-assisted analysis, and maintain traceable evidence.
+  </p>
+  <div class="notice">
+    DEMONSTRATION DATA — The engineering example and activity records on this
+    page are synthetic. No official Google PLE score is claimed.
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="metric">240</div><div class="metric-label">Previous local tests passed</div></div>
+    <div class="card"><div class="metric">6</div><div class="metric-label">Highlighted capabilities</div></div>
+    <div class="card"><div class="metric">Pending</div><div class="metric-label">Official PLE result</div></div>
+    <div class="card"><div class="metric">1</div><div class="metric-label">Synthetic demo scenario</div></div>
+  </div>
+
+  <h2>Core engineering capabilities</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">PLANNING</span><h3>Task Planner</h3><p class="subtitle">Organizes complex tasks into manageable steps.</p></div>
+    <div class="card"><span class="tag">TRACEABILITY</span><h3>Evidence Ledger</h3><p class="subtitle">Tracks assumptions, evidence, and reasoning.</p></div>
+    <div class="card"><span class="tag">VALIDATION</span><h3>Unit Guard</h3><p class="subtitle">Supports dimensional and unit consistency checks.</p></div>
+    <div class="card"><span class="tag">DOCUMENTS</span><h3>Document Intelligence</h3><p class="subtitle">Extracts and analyzes PDF information.</p></div>
+    <div class="card"><span class="tag">DATA</span><h3>Spreadsheet Intelligence</h3><p class="subtitle">Supports structured spreadsheet analysis.</p></div>
+    <div class="card"><span class="tag">INSPECTION</span><h3>Project Inspector</h3><p class="subtitle">Inspects project files and engineering artifacts.</p></div>
+  </div>
+
+  <div class="panel">
+    <h2>PLE evaluation status</h2>
+    <p class="subtitle">The first measured task is still pending. The latest attempt stopped during environment setup because the machine could not allocate sufficient memory. This is not a measured model failure.</p>
+    <span class="tag">WAITING FOR SUCCESSFUL TASK EXECUTION</span>
+  </div>
+</section>
+
+<section id="trial" class="page">
+  <h1>Trial Explorer</h1>
+  <p class="subtitle">Interactive axial stress example. Synthetic demonstration, not an official PLE task.</p>
+  <div class="panel">
+    <h3>Engineering problem</h3>
+    <p class="subtitle">Estimate the average axial stress in a member under concentric compressive loading.</p>
+    <label for="load">Applied load (kN)</label>
+    <input id="load" type="number" min="0" step="any" value="200">
+    <label for="area">Cross-sectional area (mm²)</label>
+    <input id="area" type="number" min="0.1" step="any" value="10000">
+    <div class="result" id="stress">20.00 MPa</div>
+    <pre id="calculation">Load = 200 kN = 200,000 N
+Area = 10,000 mm²
+Stress = P / A = 20.00 MPa</pre>
+    <p class="subtitle">Assumptions: concentric loading, uniform stress distribution, and no eccentricity, bending, or buckling analysis.</p>
+  </div>
+</section>
+
+<section id="evidence" class="page">
+  <h1>Evidence & Artifacts</h1>
+  <p class="subtitle">Illustrative calculation record for the sample engineering problem.</p>
+  <div class="panel">
+    <h3>Calculation evidence</h3>
+    <div class="row"><span>Governing equation</span><strong>σ = P / A</strong></div>
+    <div class="row"><span>Sample load</span><strong>200 kN</strong></div>
+    <div class="row"><span>Sample area</span><strong>10,000 mm²</strong></div>
+    <div class="row"><span>Output unit</span><strong>MPa</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Engineering assumptions</h3>
+    <ul>
+      <li>Load acts concentrically through the member.</li>
+      <li>Cross-sectional area is uniform.</li>
+      <li>Average axial stress is considered.</li>
+      <li>Stability, buckling, and material capacity are outside this example.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Validation checklist</h3>
+    <div class="row"><span>Load conversion: kN to N</span><strong>✓</strong></div>
+    <div class="row"><span>Area represented in mm²</span><strong>✓</strong></div>
+    <div class="row"><span>Stress expressed in MPa</span><strong>✓</strong></div>
+    <div class="row"><span>Independent engineering verification</span><strong>Pending</strong></div>
+  </div>
+</section>
+
+<section id="history" class="page">
+  <h1>Attempt History</h1>
+  <p class="subtitle">Project development timeline. These are project milestones, not completed PLE trials.</p>
+  <div class="panel">
+    <div class="row"><span>Core agent development</span><strong class="tag">Developed</strong></div>
+    <div class="row"><span>Previous local buildcheck</span><strong class="tag">240 passed</strong></div>
+    <div class="row"><span>PLE runner infrastructure</span><strong class="tag">Investigated</strong></div>
+    <div class="row"><span>Latest PLE setup attempt</span><strong style="color:var(--warning)">Memory error</strong></div>
+    <div class="row"><span>First measured official task</span><strong style="color:var(--warning)">Pending</strong></div>
+  </div>
+</section>
+</main>
+</div>
+
+<footer>
+  Structura AI · Engineering Agent Presentation · Synthetic demonstration data
+</footer>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const pages = document.querySelectorAll(".page");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("active"));
+    pages.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.page).classList.add("active");
+  });
+});
+
+function calculate() {
+  const load = Number(document.getElementById("load").value);
+  const area = Number(document.getElementById("area").value);
+  const output = document.getElementById("stress");
+  const details = document.getElementById("calculation");
+
+  if (!Number.isFinite(load) || !Number.isFinite(area) || load < 0 || area <= 0) {
+    output.textContent = "Enter valid values";
+    details.textContent = "Load must be non-negative and area must be greater than zero.";
+    return;
+  }
+
+  const stress = load * 1000 / area;
+  output.textContent = stress.toFixed(2) + " MPa";
+  details.textContent =
+    `Load = ${load} kN = ${(load * 1000).toLocaleString()} N\n` +
+    `Area = ${area.toLocaleString()} mm²\n` +
+    `Stress = P / A = ${stress.toFixed(2)} N/mm² = ${stress.toFixed(2)} MPa`;
+}
+
+document.getElementById("load").addEventListener("input", calculate);
+document.getElementById("area").addEventListener("input", calculate);
+</script>
+</body>
+</html>

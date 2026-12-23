@@ -1,0 +1,45 @@
+{
+  "project": "STRUCTURA-AI",
+  "captured_at": "2026-12-23T15:25:26.231212+08:00",
+  "base_url": "http://localhost:8502",
+  "screenshots": [
+    {
+      "workspace": "Command Center",
+      "file": "01-command-center.png",
+      "bytes": 206261,
+      "result": "CAPTURED"
+    },
+    {
+      "workspace": "Structural Calculator",
+      "file": "02-structural-calculator.png",
+      "bytes": 101473,
+      "result": "CAPTURED"
+    },
+    {
+      "workspace": "Evidence Explorer",
+      "file": "03-evidence-explorer.png",
+      "bytes": 102102,
+      "result": "CAPTURED"
+    },
+    {
+      "workspace": "Decision Register",
+      "file": "04-decision-register.png",
+      "bytes": 114066,
+      "result": "CAPTURED"
+    },
+    {
+      "workspace": "AI Benchmark Lab",
+      "file": "05-ai-benchmark-lab.png",
+      "bytes": 95505,
+      "result": "CAPTURED"
+    },
+    {
+      "workspace": "Report Studio",
+      "file": "06-report-studio.png",
+      "bytes": 131602,
+      "result": "CAPTURED"
+    }
+  ],
+  "capture_count": 6,
+  "completed": true
+}
